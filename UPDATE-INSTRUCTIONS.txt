@@ -1,0 +1,38 @@
+UPDATE YOUR EXISTING PORTFOLIO
+
+This ZIP was built from your uploaded SiddharthShelke.github.io-main(1).zip.
+The original navy/light design, assets and repository folder structure are preserved.
+
+Changes:
+- Corrected the Predictive Maintenance results note and infographic caption.
+- Removed related draft-status wording, retaining attribution to the project presentation.
+- Kept all reported model figures unchanged; no new validation is claimed.
+- Added seven German pages, translated controls, captions and accessibility labels.
+- Added an EN/DE switch to all fourteen pages.
+- Kept official publication/course titles and original-language supporting materials.
+
+PREVIEW
+Open SiddharthShelke.github.io-main/docs/index.html after extracting the ZIP.
+Alternatively, use the separately supplied Siddharth-Portfolio-Preview.html.
+
+UPLOAD TO GITHUB
+1. Extract this ZIP.
+2. Open the extracted SiddharthShelke.github.io-main folder.
+3. Find the docs folder inside it.
+4. On your GitHub repository's main Code page (top level), choose Add file > Upload files.
+5. Drag the docs folder into the upload area.
+6. Confirm the uploaded paths start with docs/, not docs/docs/ or SiddharthShelke.github.io-main/docs/.
+7. Commit with the message: Add German portfolio and correct project notes.
+
+Uploading at the same paths updates the existing files and adds docs/de/ and docs/language.css.
+No deletion is necessary. The existing root-level files have not been changed.
+Keep GitHub Pages set to main /docs if that is your current configuration.
+Committing to that publishing branch will update your live site.
+
+No remote repository or live website was changed while preparing this ZIP.
+
+CHECKS
+Local pages, language pairs, assets, anchors, accessibility references, section order,
+reported metric preservation and JavaScript syntax were checked.
+Browser rechecking of this uploaded-source variant was unavailable. Review both languages
+locally, including on a phone, before uploading.
