@@ -1,0 +1,28 @@
+
+/* A keyboard-accessible language switch, separate from section navigation. */
+.language-switch { display:flex; align-items:center; gap:2px; flex-shrink:0; padding:3px; border:1px solid var(--line); border-radius:9px; }
+.language-option { min-width:42px; min-height:44px; display:flex; align-items:center; justify-content:center; padding:7px; border-radius:6px; text-decoration:none; color:var(--muted); font-size:.875rem; font-weight:600; }
+.language-option[aria-current="true"] { color:var(--ink); background:#e5ebf6; box-shadow:inset 0 -2px var(--blue); }
+.language-option:hover { color:var(--blue); background:#e5ebf6; }
+.section-navigation { flex-wrap:wrap; gap:10px 12px; }
+.section-navigation .site-nav { flex:1; justify-content:center; min-width:0; flex-wrap:wrap; }
+.detail-page .language-switch { margin-left:auto; }
+.detail-page .site-header { flex-wrap:wrap; gap:8px 12px; }
+html[lang="de"] { hyphens:auto; }
+html[lang="de"] .site-nav a { font-size:.8125rem; padding:10px 7px; }
+@media (max-width:1150px) {
+ .section-navigation .site-nav { order:3; flex-basis:100%; }
+ .section-navigation .language-switch { margin-left:auto; }
+ html { scroll-padding-top:190px; }
+}
+@media (max-width:850px) {
+ .site-header.section-navigation .wordmark { display:block; font-size:20px; }
+ .section-navigation .site-nav { display:grid; flex:none; }
+ .section-navigation { row-gap:8px; }
+ .language-option { min-height:40px; }
+ html { scroll-padding-top:240px; }
+ html[lang="de"] .site-nav a { font-size:.75rem; overflow-wrap:normal; hyphens:auto; }
+ .detail-page .site-header { gap:6px 12px; }
+ .detail-page .back-link { order:3; flex-basis:100%; }
+}
+@media (max-width:380px) { html { scroll-padding-top:285px; } }

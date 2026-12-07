@@ -1,4 +1,5 @@
 function initPortfolio(scope, options = {}) {
+  const german = document.documentElement.lang === 'de';
   const one = selector => scope.querySelector(selector);
   const all = selector => Array.from(scope.querySelectorAll(selector));
   const page = scope === document ? document.body : scope;
@@ -58,6 +59,22 @@ function initPortfolio(scope, options = {}) {
     all('details').forEach(details => details.addEventListener('toggle', schedule));
     updateScroll();
   }
+  all('[data-language-link]').forEach(link => link.addEventListener('click', () => {
+    if (!nav) return;
+    const headerBottom = one('.site-header').getBoundingClientRect().bottom;
+    const visibleSection = all('[data-nav-section]').reduce((best, section) => {
+      const rect = section.getBoundingClientRect();
+      const score = Math.max(0, Math.min(rect.bottom, window.innerHeight) - Math.max(rect.top, headerBottom));
+      return score > best.score ? { section, score } : best;
+    }, { section: null, score: -1 }).section;
+    const anchor = visibleSection && '#' + visibleSection.dataset.navSection;
+    if (!anchor) return;
+    const href = link.getAttribute('href');
+    if (href.startsWith('#page=')) {
+      const params = new URLSearchParams(href.slice(1)); params.set('anchor', anchor);
+      link.setAttribute('href', '#' + params.toString());
+    } else link.setAttribute('href', href.split('#')[0] + anchor);
+  }));
   const proofLinks = one('.skill-proof-links');
   const relatedWork = [
     [['experience/ottobock.html','Ottobock →'],['experience/lear.html','Lear →'],['projects/big-mart-sales.html','Big Mart Sales Analytics ↗']],
@@ -69,7 +86,7 @@ function initPortfolio(scope, options = {}) {
     if (!proofLinks) return;
     all('.skill-select').forEach(peer => peer.setAttribute('aria-pressed', String(peer === button)));
     proofLinks.replaceChildren(...relatedWork[Number(button.dataset.skill)].map(([href,label]) => {
-      const link = document.createElement('a'); link.href = resolveLink(href); link.textContent = label; return link;
+      const link = document.createElement('a'); link.href = resolveLink(href); link.textContent = german ? ({'Lear reporting automation →':'Berichtsautomatisierung bei Lear','Smartphone sales analysis ↗':'Smartphone-Umsatzanalyse','Document Q&A workflows ↗':'Dokumentassistent: Workflows','Big Mart regression ↗':'Big Mart: Regression'}[label] || label) : label; return link;
     }));
     animateChange(proofLinks);
   }));
@@ -83,7 +100,7 @@ function initPortfolio(scope, options = {}) {
       if (!card.hidden) { count++; animateChange(card); }
     });
     const status = one('.filter-status');
-    if (status) status.textContent = filter === 'all' ? `Showing all ${count} projects` : `Showing ${count} ${count === 1 ? 'project' : 'projects'} in ${button.textContent}`;
+    if (status) status.textContent = german ? (filter === 'all' ? `Alle ${count} Projekte werden angezeigt` : `${count} ${count === 1 ? 'Projekt' : 'Projekte'} in ${button.textContent}`) : filter === 'all' ? `Showing all ${count} projects` : `Showing ${count} ${count === 1 ? 'project' : 'projects'} in ${button.textContent}`;
   }));
   // Visible by default; motion is a progressive enhancement.
   if (!motion.matches && 'IntersectionObserver' in window) {
